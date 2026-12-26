@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Future Form Robotics | Engineering the Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a href="#home" class="brand"><img src="assets/mark.png" alt="">Future Form Robotics</a>
+<nav><a href="#nova">Nova</a><a href="#hand">Robotic Hand</a><a href="#argus">ARGUS</a><a href="#technology">Technology</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section id="home">
+<div class="hero"><div><h1>Engineering the Future.</h1><p>Robots, mechanisms and local AI, designed and built by Daniel Hany.</p><a class="btn" href="#nova">Meet Nova</a> <a class="btn ghost" href="#about">About the founder</a></div><img src="assets/nova.jpg" alt="Nova, a desktop humanoid robot"></div>
+<dl class="stats"><div><dt>3</dt><dd>engineering projects</dd></div><div><dt>30</dt><dd>3D parts you can inspect</dd></div><div><dt>~1063 g</dt><dd>of PLA in Nova</dd></div><div><dt>~$150</dt><dd>single-arm Nova build</dd></div></dl>
+<a class="feature" href="#nova"><h2>Nova</h2><p>An open-source desktop humanoid with AI vision and speech.</p><span>Explore the robot</span></a>
+<a class="feature hand" href="#hand"><h2>Robotic Hand</h2><p>In development: segmented fingers driven with a servo winch spool.</p><span>Inspect the parts</span></a>
+<a class="feature light" href="#argus"><h2>ARGUS</h2><p>Local AI on a server built from scrap computers, without a GPU.</p><span>Follow a request</span></a>
+</section>
+
+<section id="nova"><h1>Nova</h1><p class="lead">A humanoid robot built to make robotics affordable for students, makers and educators.</p>
+<div class="viewer" data-model="nova"></div>
+<div class="cols"><div><h3>Control</h3><p>An ESP32 drives the servos. Joystick input uses acceleration-limited velocity control, and a programmed sequence makes Nova wave.</p></div><div><h3>Vision and voice</h3><p>An ESP32-CAM streams to a PC running YOLOv4-tiny through OpenCV. Nova speaks the names of objects it detects.</p></div><div><h3>Calibration</h3><p>A servo centering utility moves every servo to 90° for assembly.</p></div></div>
+<div class="split"><div><h2>Build cost</h2><div class="chips cost"><button data-v="$150" aria-pressed="true">Single arm</button><button data-v="$300" aria-pressed="false">Dual arm</button></div><p class="big">about <b id="price">$150</b></p><p>Prices vary by region and supplier.</p></div>
+<table><tr><th>Main controller</th><td>ESP32</td></tr><tr><th>Camera</th><td>ESP32-CAM</td></tr><tr><th>Input</th><td>Analog joystick</td></tr><tr><th>Servos</th><td>35 kg, 25 kg and 15 kg classes</td></tr><tr><th>Power</th><td>DC supply with buck converters</td></tr><tr><th>Audio</th><td>Small Bluetooth speaker</td></tr></table></div>
+<a class="btn" href="https://github.com/danielhany987-cloud/Nova">View code on GitHub</a> <a class="btn ghost" href="https://www.youtube.com/@futureformrobotics-q4m/videos">Watch on YouTube</a></section>
+
+<section id="hand"><h1>Robotic Hand</h1><p class="lead">In development. Select a part from the list or click it in the model to see its size.</p><div class="viewer" data-model="hand"></div>
+<div class="cols"><div><h3>Fingers</h3><p>Index, middle, ring and pinky are each modeled as three printed segments.</p></div><div><h3>Thumb</h3><p>Two segments with a dedicated joint part and pin.</p></div><div><h3>Actuation</h3><p>The design includes a servo winch spool and a one-piece palm.</p></div></div></section>
+
+<section id="argus"><h1>ARGUS</h1><p class="lead">A distributed AI server built from scrap computers, with no GPU.</p>
+<div class="flow"><button data-t="Another machine on the network sends the prompt and later receives the reply.">Client</button><button data-t="A Flask application receives requests and passes them on.">Flask</button><button data-t="Ollama runs the model locally, on the CPU.">Ollama</button><button data-t="Gemma 3 1B is small enough for modest hardware.">Gemma 3 1B</button></div>
+<p id="note" aria-live="polite">Select a step, or send a request to watch the path.</p><button id="send">Send a request</button><p class="small">An illustration of the request path, not a live connection.</p></section>
+
+<section id="technology"><h1>Technology</h1><p class="lead">Select a field to see where it is used.</p><div class="chips tech"><button data-k="all" aria-pressed="true">All</button><button data-k="ai">AI</button><button data-k="emb">Embedded</button><button data-k="mech">Mechanical</button><button data-k="sys">Systems</button></div>
+<ul class="use"><li data-t="all ai"><b>Computer vision</b>Nova: YOLOv4-tiny with OpenCV</li><li data-t="all ai sys"><b>Local language models</b>ARGUS: Ollama with Gemma 3 1B</li><li data-t="all emb"><b>Microcontrollers</b>Nova: ESP32 and ESP32-CAM</li><li data-t="all mech emb"><b>Servo actuation</b>Nova arm, Robotic Hand</li><li data-t="all mech"><b>CAD and 3D printing</b>Nova, Robotic Hand</li><li data-t="all sys"><b>Server software</b>ARGUS: Flask</li><li data-t="all emb"><b>PCB soldering</b>Hands-on electronics</li><li data-t="all emb"><b>Arduino</b>Programming microcontrollers</li><li data-t="all emb sys"><b>Raspberry Pi</b>Currently learning</li><li data-t="all sys"><b>Web development</b>HTML and CSS</li></ul><p>Languages: Python, C, C++, HTML and CSS.</p></section>
+
+<section id="about"><h1>Daniel Hany</h1><p class="lead">Founder, robotics engineer and inventor, age 16.</p>
+<p>I build the whole machine: mechanical parts, electronics, code and the server that runs local AI. I want Future Form Robotics to make serious engineering more accessible.</p>
+<h2>What I’ve built and am building</h2>
+<ol><li><a href="#nova"><b>Nova</b></a>A desktop humanoid robot with AI vision and speech.</li><li><a href="#argus"><b>ARGUS</b></a>A server built from scrap computers to run local AI.</li><li><a href="#hand"><b>Robotic Hand</b></a>A 3D-printed hand, currently in development.</li></ol>
+<h2>Skills</h2>
+<div class="cols"><div><h3>Programming</h3><p>Python, C, C++, HTML and CSS</p></div><div><h3>Electronics</h3><p>PCB soldering, Arduino and ESP32. Currently learning Raspberry Pi.</p></div><div><h3>AI and servers</h3><p>AI vision, local LLMs and building a server from scrap computers</p></div><div><h3>Making</h3><p>3D printing, CAD and mechanical design</p></div></div></section>
+
+<section id="contact"><h1>Let’s talk.</h1><p class="lead">Follow the work or look through the code.</p><a class="btn" href="https://github.com/danielhany987-cloud">GitHub</a> <a class="btn ghost" href="https://www.youtube.com/@futureformrobotics-q4m/videos">YouTube</a></section>
+</main><footer><img src="assets/logo.png" alt="Future Form Robotics logo"></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="app.js"></script></body></html>
