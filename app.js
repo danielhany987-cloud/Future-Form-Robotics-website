@@ -23,19 +23,21 @@ function build(el){
   const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
   stage.innerHTML='<div class="info" aria-live="polite"></div>';stage.prepend(r.domElement);const info=stage.lastChild;
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50000),ctl=new THREE.OrbitControls(cam,r.domElement);
-  const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(1,2,3);cam.add(sun);scene.add(cam,new THREE.HemisphereLight(0xffffff,0x222428,.6));
+  const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(1,2,3);cam.add(sun);const rim=new THREE.DirectionalLight(0xbfd0e0,.45);rim.position.set(-2,1,-1);scene.add(rim,cam,new THREE.HemisphereLight(0xffffff,0x222428,.6));
   const finishes=[['Real colors',null],['Silver',0xb9c0c7],['Graphite',0x565c63]];let finish=key==='nova'?0:1,current=null,goal=null,dirty=true;
   const meshes=MODELS[key].map(([name,data])=>{const g=new THREE.STLLoader().parse(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer);
-   g.computeBoundingBox();const d=g.boundingBox.getSize(new THREE.Vector3());g.center();g.rotateX(-Math.PI/2);g.computeBoundingSphere();
+   g.computeBoundingBox();const d=g.boundingBox.getSize(new THREE.Vector3());g.center();g.computeBoundingSphere();
    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({roughness:.45,metalness:.2}));m.name=name;
    m.info=`${name}: ${d.x.toFixed(1)} × ${d.y.toFixed(1)} × ${d.z.toFixed(1)} mm, ${(g.attributes.position.count/3).toLocaleString()} triangles`;
-   m.to=new THREE.Vector3();scene.add(m);return m});
+   m.d=d;m.to=new THREE.Vector3();scene.add(m);return m});
   const paint=()=>{meshes.forEach(m=>m.material.color.set(finishes[finish][1]??(/stand/i.test(m.name)?0x8e2038:/head/i.test(m.name)?0x17181a:0xe4e6e8)));dirty=true};
-  const cell=Math.max(...meshes.map(m=>m.geometry.boundingSphere.radius))*1.7,cols=Math.ceil(Math.sqrt(meshes.length)),rows=Math.ceil(meshes.length/cols);
-  function show(one){current=one;meshes.forEach((m,i)=>{m.visible=!one||m===one;m.to.set(one?0:(i%cols-(cols-1)/2)*cell,one?0:((rows-1)/2-Math.floor(i/cols))*cell,0)});
-   const rad=one?one.geometry.boundingSphere.radius:cell*Math.max(cols/Math.max(cam.aspect,.1),rows)/2;
-   ctl.target.set(0,0,0);goal=new THREE.Vector3(one?rad*2:0,one?rad*1.5:0,rad*(one?3:3.8));dirty=true;
-   info.textContent=one?one.info:meshes.length+' printed parts';press(btns.find(b=>b.mesh===one),btns)}
+  const area=meshes.reduce((s,m)=>s+(m.d.x+8)*(m.d.y+8),0),T=Math.tan(17.5*Math.PI/180);
+  function show(one){current=one;let x=0,y=0,row=0,wide=0,dist;const W=Math.sqrt(area*cam.aspect*1.2),at=new Map;
+   [...meshes].sort((a,b)=>b.d.y-a.d.y).forEach(m=>{if(x&&x+m.d.x>W){x=0;y+=row+8;row=0}row=row||m.d.y;at.set(m,[x+m.d.x/2,y+row/2]);wide=Math.max(wide,x+m.d.x);x+=m.d.x+8});
+   meshes.forEach(m=>{m.visible=!one||m===one;const [px,py]=at.get(m);m.to.set(one?0:px-wide/2,one?0:(y+row)/2-py,0);if(one)m.position.copy(m.to)});
+   if(one){dist=one.geometry.boundingSphere.radius/T/Math.min(1,cam.aspect)*1.15;goal=new THREE.Vector3(.5,.4,.77).normalize().multiplyScalar(dist)}
+   else{dist=Math.max((y+row)/2,wide/2/cam.aspect)/T*1.12+20;goal=new THREE.Vector3(0,dist*.25,dist)}
+   ctl.target.set(0,0,0);dirty=true;info.textContent=one?one.info:meshes.length+' printed parts';press(btns.find(b=>b.mesh===one),btns)}
   const add=(box,text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=()=>fn(b);box.appendChild(b);return b};
   const btns=[null,...meshes].map(m=>{const b=add(list,m?m.name:'All parts',()=>show(m));b.mesh=m;return b});
   add(bar,'Auto-rotate',b=>{ctl.autoRotate=!ctl.autoRotate;b.classList.toggle('on')});
@@ -59,3 +61,6 @@ function build(el){
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);build(e.target)}}));
 $$('.viewer').forEach(v=>io.observe(v));
+const nav=document.querySelector('nav'),setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));addEventListener('hashchange',()=>setMenu(false));
+if(!still){const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}));$$('.feature,.cols,.split,.use,ol').forEach(e=>{e.classList.add('reveal');rv.observe(e)})}
